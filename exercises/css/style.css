@@ -1,0 +1,108 @@
+/* =====================================================================
+   The Byte Café – Team stylesheet
+   Team members (Driver / Navigator):
+     1. ______________________   2. ______________________
+   Write your CSS in the sections below. Keep the comments!
+   Add a short comment above every rule explaining WHY you wrote it.
+   ===================================================================== */
+
+/* ---------- PART 4: Custom properties (colours, radius) ---------- */
+
+  /* e.g. --brown: #6b3e26; */
+
+
+/* ---------- PART 5: Box model reset ---------- */
+
+
+/* ---------- PART 4: Typography & colour (body, headings, links) ---------- */
+
+
+/* ---------- PART 7 & 9: Header (flexbox + sticky) ---------- */
+
+
+/* ---------- PART 6 & 7: Navigation list ---------- */
+
+
+/* ---------- Hero & buttons ---------- */
+
+
+/* ---------- Main sections ---------- */
+
+
+/* ---------- PART 8: Cards (grid) ---------- */
+
+
+/* ---------- PART 5 & 9: Card box model + badge ---------- */
+
+
+/* ---------- PART 6: Menu table ---------- */
+.menu-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.menu-table th, .menu-table td {
+    padding: 0.6rem 1rem;
+    text-align: left;
+}
+
+.menu-table th {
+    background-color: #5c4033;
+    color: white;
+}
+
+.menu-table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.menu-table tbody tr:hover {
+    background-color: #fff4d6;
+}
+
+.menu-table td:first-child {
+    font-weight: bold;
+}
+
+.menu-table td:last-child {
+    text-align: right;
+}
+
+.menu-table caption {
+    caption-side: bottom;
+    font-style: italic;
+}
+
+/* ---------- PART 6: Lists ---------- */
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.event-list{
+    list-style-type: upper-roman;
+}
+
+.event-list li::marker {
+    color: brown;
+    font-weight: bold;
+}
+
+.feature-list {
+    list-style-type: square;
+    list-style-position: inside;
+}
+
+.feature-list li + li {
+    border-top: 1px dashed gray;
+}
+
+/* ---------- PART 8: Booking form (grid) ---------- */
+
+
+/* ---------- Footer ---------- */
+
+
+/* ---------- PART 10: Responsive design ---------- */
+/* @media (max-width: 640px) { ... } */
+
