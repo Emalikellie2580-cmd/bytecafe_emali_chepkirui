@@ -1,7 +1,7 @@
 /* =====================================================================
    The Byte Café – Team stylesheet
-   Team members (Driver / Navigator):
-     1. ______________________   2. ______________________
+   Team members (Driver / Navigator):ss
+     1. ____Emali__________________   2. _________Chepkirui_____________
    Write your CSS in the sections below. Keep the comments!
    Add a short comment above every rule explaining WHY you wrote it.
    ===================================================================== */
@@ -17,8 +17,643 @@
 /* ---------- PART 4: Typography & colour (body, headings, links) ---------- */
 
 
-/* ---------- PART 7 & 9: Header (flexbox + sticky) ---------- */
 
+:root {
+  /* e.g. --brown: #6b3e26; */
+}
+
+/* -------------------------------------------------------------------------- */
+/* PART 5: Box model reset ------------------------------------------------- */
+/* Include padding and border inside width/height calculations for all elements and pseudo-elements */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Constrain main sections to 1100px, center them horizontally, and add comfortable section spacing */
+main > section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+/* Style cards with a white surface, inner padding, subtle border, theme radius, and soft elevation */
+.card {
+  background-color: #ffffff;
+  padding: 1rem;
+  border: 1px solid #e5d8c8;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+/* -------------------------------------------------------------------------- */
+/* Ensure elements include padding and border in their total width and height */
+* {
+  box-sizing: border-box;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PART 4: Typography & colour (body, headings, links) --------------------- */
+/* Define café theme custom properties using hex, rgb(), and hsl() for consistent reuse */
+:root {
+  --brown: #6b3e26;
+  --cream: rgb(253, 246, 236);
+  --gold: hsl(42, 86%, 63%);
+  --brown-dark: #3e2214;
+  --text: #2b1d16;
+  --radius: 10px;
+}
+
+/* Set base sans-serif typography, comfortable line spacing, and theme colors from :root */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--cream);
+}
+
+/* Give headings a serif font stack and café brown color */
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--brown);
+}
+
+/* Make h2 larger and centered above sections */
+h2 {
+  font-size: 2rem;
+  text-align: center;
+}
+
+/* Add a centered decorative gold underline bar beneath every h2 */
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 0.5rem auto 0;
+  background-color: var(--gold);
+}
+
+/* Prevent large food photos from overflowing their containers and remove inline baseline gaps */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Style unvisited links with the café brown accent */
+a:link {
+  color: var(--brown);
+}
+
+/* Keep visited links distinct without losing readability */
+a:visited {
+  color: var(--brown-dark);
+}
+
+/* Highlight links when hovered */
+a:hover {
+  color: var(--gold);
+}
+
+/* Show a clear keyboard focus outline for accessibility */
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Indicate active press state while clicking a link */
+a:active {
+  color: var(--text);
+}
+/* -------------------------------------------------------------------------- */
+
+/* -------------------------------------------------------------------------- */
+/* PART 7 & 9: Header (flexbox + sticky) ----------------------------------- */
+/* -------------------------------------------------------------------------- */
+/* Use flexbox to create a row, space items evenly, and align them vertically */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  background-color: #4a2c18;
+  padding: 1rem 1.5rem;
+}
+
+/* Ensure logo and text align correctly within the header */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Remove underlines and set default text color for header links */
+.site-header a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PART 5: Box model reset ------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/* Ensure elements include padding and border in their total width and height */
+* {
+  box-sizing: border-box;
+}
+
+/* Remove bullets, outer margin, and inner padding so the nav list is ready for flex layout */
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Format event items with upper-case Roman numerals */
+.event-list {
+  list-style-type: upper-roman;
+}
+
+/* Make Roman numeral markers bold and match the café brown palette */
+.event-list li::marker {
+  color: var(--brown);
+  font-weight: 700;
+}
+
+/* Use square list markers positioned inside the list item box */
+.feature-list {
+  list-style-type: square;
+  list-style-position: inside;
+}
+
+/* Add a dashed divider line between consecutive feature items, skipping the first */
+.feature-list li + li {
+  border-top: 1px dashed #d6c5b3;
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* Make the menu table fill available width and merge adjacent cell borders */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Give table header and data cells comfortable spacing and left alignment */
+th,
+td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+/* Style table header cells with a dark brown background and light text */
+thead th {
+  background-color: var(--brown-dark);
+  color: var(--cream);
+}
+
+/* Alternate row shading on even body rows for easier scanning */
+tbody tr:nth-child(even) {
+  background-color: rgba(107, 62, 38, 0.06);
+}
+
+/* Highlight hovered body rows to show interactivity */
+tbody tr:hover {
+  background-color: rgba(212, 175, 55, 0.18);
+}
+
+/* Emphasize the item name in the first column */
+th:first-child,
+td:first-child {
+  font-weight: 700;
+}
+
+/* Right-align the price column so prices line up cleanly on the right edge */
+th:last-child,
+td:last-child {
+  text-align: right;
+}
+
+/* Place the table caption below the table and style it in italics */
+caption {
+  caption-side: bottom;
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+/* PART 7 & 9: Header (flexbox + sticky) ----------------------------------- */
+/* -------------------------------------------------------------------------- */
+/* Use flexbox to create a row, space items evenly, and align them vertically */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  background-color: #4a2c18;
+  padding: 1rem 1.5rem;
+}
+
+/* Ensure logo and text align correctly within the header */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Remove underlines and set default text color for header links */
+.site-header a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PART 6 & 7: Navigation list --------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/* Use flexbox to arrange navigation links in a row with gap and remove list styles */
+.nav-list {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Style navigation links as pills with background, border-radius, and smooth transitions */
+.nav-list a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Change background and text color on hover for better user interaction */
+.nav-list a:hover {
+  background-color: #d4af37;
+  color: #1f140d;
+
+/* Use a responsive CSS grid that auto-fits cards of at least 260px with 1.5rem gap */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Allow positioning of child elements relative to the card container */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Push the price to the bottom of the card, even if card heights vary */
+.card .price {
+  margin-top: auto;
+}
+
+/* Position the "NEW" badge absolutely in the top-right corner of the first card */
+.card:first-child .badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  background-color: #d92b2b;
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  transform: rotate(8deg);
+}
+
+/* Create a two-column grid for the booking form with 1fr and 2fr column widths */
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Right-align labels and vertically align them with their corresponding inputs */
+.booking-form label {
+  grid-column: 1 / 2;
+  text-align: right;
+  align-self: center;
+}
+
+/* Place form controls and button in the second column of the booking form grid */
+.booking-form input,
+.booking-form textarea,
+.booking-form button {
+  grid-column: 2 / 3;
+}
+
+/* Style inputs and textarea to fill their column with padding, border, and inherit font */
+.booking-form input,
+.booking-form textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+/* Provide a distinct gold outline when inputs are focused */
+.booking-form input:focus,
+.booking-form textarea:focus {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
+/* Give the email input a slightly different background color for better differentiation */
+.booking-form input[type="email"] {
+  background-color: #fdf8e8;
+}
+
+/* ==========================================================================
+   Media Queries (for responsive design)
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* Make the header static and stack its items vertically in a single column */
+  .site-header {
+    position: static;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Center the navigation links and allow them to wrap onto multiple lines */
+  .nav-list {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Reduce hero padding to save space on smaller screens */
+  .hero {
+    padding: 2rem 1rem;
+  }
+
+  /* Change the booking form to a single column layout for mobile screens */
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+
+  /* Left-align labels and stack them above form controls */
+  .booking-form label {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  /* Ensure inputs, textarea, and button span the full width of the single column */
+  .booking-form input,
+  .booking-form textarea,
+  .booking-form button {
+    grid-column: 1 / -1;
+  }
+
+  /* Hide the Description column of the menu table to optimize for narrow viewports */
+  th:nth-child(2),
+  td:nth-child(2) {
+    display: none;
+  }
+}
+/* -------------------------------------------------------------------------- */
+/* Use flexbox to arrange navigation links in a row with gap and remove list styles */
+.nav-list {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Style navigation links as pills with background, border-radius, and smooth transitions */
+.nav-list a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Change background and text color on hover for better user interaction */
+.nav-list a:hover {
+  background-color: #d4af37;
+  color: #1f140d;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Hero & buttons ---------------------------------------------------------- */
+/* Style the hero banner with a rich brown backdrop, centered layout, and clear spacing */
+.hero {
+  background-color: var(--brown);
+  color: var(--cream);
+  text-align: center;
+  padding: 4rem 1.5rem;
+}
+
+/* Keep the hero heading light and prominent against the dark brown banner */
+.hero h1 {
+  color: var(--cream);
+  font-size: 2.5rem;
+  margin: 0 0 0.75rem;
+}
+
+/* Constrain the hero subtitle line length for easy reading */
+.hero p {
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+}
+
+/* Style the hero call-to-action link or button in café gold */
+.hero .btn,
+.hero a.button {
+  display: inline-block;
+  background-color: var(--gold);
+  color: var(--brown-dark);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+}
+/* -------------------------------------------------------------------------- */
+
+/* -------------------------------------------------------------------------- */
+/* Main sections ----------------------------------------------------------- */
+/* Style the booking submit button in café gold with dark text for strong contrast */
+.booking-form button[type="submit"],
+.booking-form button {
+  background-color: var(--gold);
+  color: var(--brown-dark);
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+}
+/* Style inline event labels as compact rounded pill boxes beside the event title */
+.event-list .tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  margin-left: 0.4rem;
+  border: 1px solid var(--brown);
+  border-radius: 999px;
+  color: var(--brown);
+  background-color: #ffffff;
+  vertical-align: middle;
+}
+
+/* Darken the button slightly on hover to give clear visual feedback */
+.booking-form button:hover {
+  filter: brightness(0.95);
+}
+/* -------------------------------------------------------------------------- */
+/* Use a responsive CSS grid that auto-fits cards of at least 260px with 1.5rem gap */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Allow positioning of child elements relative to the card container */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Push the price to the bottom of the card, even if card heights vary */
+.card .price {
+  margin-top: auto;
+}
+
+/* Position the "NEW" badge absolutely in the top-right corner of the first card */
+.card:first-child .badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  background-color: #d92b2b;
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  transform: rotate(8deg);
+}
+
+/* Create a two-column grid for the booking form with 1fr and 2fr column widths */
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Right-align labels and vertically align them with their corresponding inputs */
+.booking-form label {
+  grid-column: 1 / 2;
+  text-align: right;
+  align-self: center;
+}
+
+/* Place form controls and button in the second column of the booking form grid */
+.booking-form input,
+.booking-form textarea,
+.booking-form button {
+  grid-column: 2 / 3;
+}
+
+/* Style inputs and textarea to fill their column with padding, border, and inherit font */
+.booking-form input,
+.booking-form textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+/* Provide a distinct gold outline when inputs are focused */
+.booking-form input:focus,
+.booking-form textarea:focus {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
+/* Give the email input a slightly different background color for better differentiation */
+.booking-form input[type="email"] {
+  background-color: #fdf8e8;
+}
+
+/* ==========================================================================
+   Media Queries (for responsive design)
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* Make the header static and stack its items vertically in a single column */
+  .site-header {
+    position: static;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Center the navigation links and allow them to wrap onto multiple lines */
+  .nav-list {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Reduce hero padding to save space on smaller screens */
+  .hero {
+    padding: 2rem 1rem;
+  }
+
+  /* Change the booking form to a single column layout for mobile screens */
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+
+  /* Left-align labels and stack them above form controls */
+  .booking-form label {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  /* Ensure inputs, textarea, and button span the full width of the single column */
+  .booking-form input,
+  .booking-form textarea,
+  .booking-form button {
+    grid-column: 1 / -1;
+  }
+
+  /* Hide the Description column of the menu table to optimize for narrow viewports */
+  th:nth-child(2),
+  td:nth-child(2) {
+    display: none;
+  }
+}
+/* Style the page footer as a full-width dark band with centered light text */
+footer {
+  background-color: var(--brown-dark);
+  color: var(--cream);
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
 
 /* ---------- PART 6 & 7: Navigation list ---------- */
 
