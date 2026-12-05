@@ -418,7 +418,7 @@ caption {
 /* Create a two-column grid for the booking form with 1fr and 2fr column widths */
 .booking-form {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: auto 1fr;
   gap: 1rem;
   max-width: 600px;
   margin: 0 auto;
@@ -433,6 +433,8 @@ caption {
   grid-column: 1 / 2;
   text-align: right;
   align-self: center;
+  color: var(--brown-dark);
+  font-weight: 600;
 }
 
 /* Place form controls and button in the second column of the booking form grid */
